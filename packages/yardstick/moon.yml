@@ -1,0 +1,46 @@
+layer: library
+language: python
+
+project:
+  name: yardstick
+  description: Ranking metrics & significance testing emission package.
+  maintainers: ["@DAShaikh10"]
+
+stack: "data"
+tags:
+  - calibration
+  - evaluation
+  - information-retrieval
+  - ndcg
+  - numpy
+  - python
+  - scipy
+  - significance-testing
+  - uv
+
+tasks:
+  clean:
+    command: bash
+    args:
+      - scripts/clean.sh
+    description: Clean virtualenvs, Python cache, and uv lockfiles.
+
+  format:
+    command: black .
+    description: Format code using Black.
+
+  format-check:
+    command: black --check .
+    description: Check code formatting using Black.
+
+  lint:
+    command: pylint .
+    description: Lint code using Pylint.
+
+  sync:
+    command: uv sync
+    description: Sync (create .venv, install missing dependencies) the project environment (generate / with the lockfile).
+
+  test:
+    command: pytest
+    description: Run the hand-computed nDCG/F1 fixtures - the correctness floor of the whole project.
