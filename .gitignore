@@ -1,0 +1,18 @@
+# General order of this .gitignore file is . and _ files first followed by other directories and then files.
+# Only exception is `Miscellaneous` section which remains at the end of the file.
+
+# Environment variables
+.env*
+!.env.example
+
+# Virtual environments
+.venv/
+
+# Py-cache
+__pycache__/
+
+# Data
+data/raw/
+
+# Miscellaneous
+.DS_Store
