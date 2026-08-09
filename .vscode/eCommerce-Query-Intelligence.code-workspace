@@ -1,0 +1,21 @@
+{
+  "folders": [
+    {
+      "name": "eCommerce-Query-Intelligence",
+      "path": "../",
+    },
+    {
+      "name": "corpus",
+      "path": "../packages/corpus",
+    },
+    {
+      "name": "relevance",
+      "path": "../packages/relevance",
+    },
+    {
+      "name": "yardstick",
+      "path": "../packages/yardstick",
+    },
+  ],
+  "settings": {},
+}
