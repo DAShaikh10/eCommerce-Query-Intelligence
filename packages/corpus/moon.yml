@@ -1,0 +1,44 @@
+layer: library
+language: python
+
+project:
+  name: corpus
+  description: Amazon ESCI ingestion & distant supervision package.
+  maintainers: ["@DAShaikh10"]
+
+stack: "data"
+tags:
+  - distant-supervision # A technique for automatically generating labeled training data by leveraging existing knowledge or heuristics.
+  - esci
+  - lexicons # A list of known values for a given field, e.g. product categories, brands, etc.
+  - polars
+  - python
+  - spacy
+  - uv
+
+tasks:
+  clean:
+    command: bash
+    args:
+      - scripts/clean.sh
+    description: Clean virtualenvs, Python cache, and uv lockfiles.
+
+  format:
+    command: black .
+    description: Format code using Black.
+
+  format-check:
+    command: black --check .
+    description: Check code formatting using Black.
+
+  lint:
+    command: pylint .
+    description: Lint code using Pylint.
+
+  sync:
+    command: uv sync
+    description: Sync (create .venv, install missing dependencies) the project environment (generate / with the lockfile).
+
+  test:
+    command: pytest
+    description: Run the test suite using Pytest.
