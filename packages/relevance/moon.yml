@@ -1,0 +1,53 @@
+layer: library
+language: python
+
+project:
+  name: relevance
+  description: Query understanding, retrieval & reranking models.
+  maintainers: ["@DAShaikh10"]
+
+stack: "data"
+tags:
+  - bm25
+  - cross-encoder
+  - named-entity-recognition
+  - python
+  - pytorch
+  - query-understanding
+  - sentence-transformers
+  - transformers
+  - uv
+
+# Trains on the datasets and distant labels corpus produces, and scores itself
+# with yardstick's metrics. Both are editable path deps in pyproject.toml —
+# this edge keeps moon's task ordering and cache invalidation in step with them.
+dependsOn:
+  - corpus
+  - yardstick
+
+tasks:
+  clean:
+    command: bash
+    args:
+      - scripts/clean.sh
+    description: Clean virtualenvs, Python cache, and uv lockfiles.
+
+  format:
+    command: black .
+    description: Format code using Black.
+
+  format-check:
+    command: black --check .
+    description: Check code formatting using Black.
+
+  lint:
+    command: pylint .
+    description: Lint code using Pylint.
+
+  sync:
+    command: uv sync
+    description: Sync (create .venv, install missing dependencies) the project environment (generate / with the lockfile).
+
+  test:
+    command: pytest
+    description: Run the test suite using Pytest.
