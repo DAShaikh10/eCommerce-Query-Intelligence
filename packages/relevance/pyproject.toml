@@ -5,7 +5,7 @@ description = "Query understanding, retrieval & reranking models."
 readme = "README.md"
 requires-python = ">=3.14"
 dependencies = [
-    "corpus", 
+    "corpus",
     "yardstick"
 ]
 
@@ -13,8 +13,13 @@ dependencies = [
 dev = [
     "black",
     "pylint",
+    "pytest",
     "ruff",
 ]
+
+[build-system]
+requires = ["hatchling"] # deps. to run the build.
+build-backend = "hatchling.build"  # the entry point that does it.
 
 # Resolve dependencies from local sources instead of PyPI.
 [tool.uv.sources]
