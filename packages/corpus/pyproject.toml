@@ -10,8 +10,13 @@ dependencies = []
 dev = [
     "black",
     "pylint",
+    "pytest",
     "ruff",
 ]
+
+[build-system]
+requires = ["hatchling"] # deps. to run the build.
+build-backend = "hatchling.build"  # the entry point that does it.
 
 [tool.black]
 line-length = 120
